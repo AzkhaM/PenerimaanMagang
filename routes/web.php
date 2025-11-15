@@ -29,6 +29,10 @@ Route::post('/internship/apply/{divisi}', [InternshipController::class, 'submitA
 Route::middleware('auth')->group(function () {
     // Dashboard routes
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard/pre-acceptance', [DashboardController::class, 'preAcceptance'])->name('dashboard.pre-acceptance');
+    Route::post('/dashboard/pre-acceptance/profile', [DashboardController::class, 'updateProfile'])->name('dashboard.pre-acceptance.profile');
+    Route::post('/dashboard/pre-acceptance/documents', [DashboardController::class, 'uploadDocuments'])->name('dashboard.pre-acceptance.documents');
+    Route::post('/dashboard/pre-acceptance/complete', [DashboardController::class, 'completeApplication'])->name('dashboard.pre-acceptance.complete');
     Route::get('/dashboard/status', [DashboardController::class, 'status'])->name('dashboard.status');
     Route::post('/dashboard/status/acknowledge', [DashboardController::class, 'acknowledgePersyaratanTambahan'])->name('dashboard.status.acknowledge');
     Route::post('/dashboard/status/upload-additional', [DashboardController::class, 'submitAdditionalDocuments'])->name('dashboard.status.upload-additional');
@@ -78,6 +82,8 @@ Route::middleware(['auth'])->prefix('mentor')->group(function () {
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
     Route::get('/applications', [AdminController::class, 'applications'])->name('applications');
+    Route::post('/applications/{id}/approve', [AdminController::class, 'approveApplication'])->name('applications.approve');
+    Route::post('/applications/{id}/reject', [AdminController::class, 'rejectApplication'])->name('applications.reject');
     Route::get('/participants', [AdminController::class, 'participants'])->name('participants');
     Route::get('/divisions', [AdminController::class, 'divisions'])->name('divisions');
     Route::get('/mentors', [AdminController::class, 'mentors'])->name('mentors');

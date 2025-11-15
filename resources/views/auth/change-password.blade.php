@@ -231,18 +231,18 @@
                     {{ session('success') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
-            @endif
+                    @endif
             
-            @if(session('error'))
+                    @if(session('error'))
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
                     <i class="fas fa-exclamation-triangle me-2"></i>
                     {{ session('error') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
-            @endif
+                    @endif
 
             <form method="POST" action="{{ route('password.update') }}" id="changePasswordForm">
-                @csrf
+                        @csrf
                 
                 <div class="form-floating">
                     <input type="password" 
@@ -254,10 +254,10 @@
                     <label for="current_password">
                         <i class="fas fa-lock me-2"></i>Password Lama
                     </label>
-                    @error('current_password')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                </div>
+                            @error('current_password')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
                 
                 <div class="form-floating">
                     <input type="password" 
@@ -269,9 +269,9 @@
                     <label for="new_password">
                         <i class="fas fa-key me-2"></i>Password Baru
                     </label>
-                    @error('new_password')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
+                            @error('new_password')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                     
                     <!-- Password Strength Indicator -->
                     <div class="password-strength">
@@ -280,7 +280,7 @@
                         </div>
                         <div class="strength-text" id="strengthText">Masukkan password baru</div>
                     </div>
-                </div>
+                        </div>
                 
                 <div class="form-floating">
                     <input type="password" 
@@ -298,12 +298,12 @@
                     <button type="submit" class="btn btn-change-password">
                         <i class="fas fa-save me-2"></i>Ubah Password
                     </button>
-                </div>
+            </div>
             </form>
         </div>
     </div>
 </div>
-@endsection
+@endsection 
 
 @push('scripts')
 <script>

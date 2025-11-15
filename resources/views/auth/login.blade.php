@@ -422,9 +422,9 @@
             
             <!-- Right Side - Login Form -->
             <div class="col-lg-7 auth-right">
-                <div class="text-center mb-4">
+                    <div class="text-center mb-4">
                     <h2 class="fw-bold mb-2" style="color: var(--telkom-red);">Login</h2>
-                    <p class="text-muted">Masuk ke akun Anda</p>
+                        <p class="text-muted">Masuk ke akun Anda</p>
                 </div>
 
                 @if($errors->any())
@@ -435,8 +435,8 @@
                     </div>
                 @endif
 
-                <form method="POST" action="{{ route('login') }}">
-                    @csrf
+                    <form method="POST" action="{{ route('login') }}">
+                        @csrf
 
                     <div class="form-floating">
                         <input type="text" 
@@ -450,12 +450,12 @@
                         <label for="username">
                             <i class="fas fa-user me-2"></i>Username atau Email
                         </label>
-                        @error('username')
-                            <div class="invalid-feedback">
-                                {{ $message }}
-                            </div>
-                        @enderror
-                    </div>
+                            @error('username')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
+                        </div>
 
                     <div class="form-floating">
                         <input type="password" 
@@ -467,24 +467,24 @@
                         <label for="password">
                             <i class="fas fa-lock me-2"></i>Password
                         </label>
-                        @error('password')
-                            <div class="invalid-feedback">
-                                {{ $message }}
-                            </div>
-                        @enderror
-                    </div>
+                            @error('password')
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
+                        </div>
 
                     <div class="d-grid mb-4">
                         <button type="submit" class="btn btn-login">
                             <i class="fas fa-sign-in-alt me-2"></i>Masuk
-                        </button>
-                    </div>
-                </form>
+                            </button>
+                        </div>
+                    </form>
 
                 <div class="text-center">
-                    <p class="mb-0">Belum punya akun? 
+                        <p class="mb-0">Belum punya akun? 
                         <a href="{{ route('register') }}" class="link-primary">Daftar di sini</a>
-                    </p>
+                        </p>
                     
                     <div class="mt-4">
                         <div class="position-relative">

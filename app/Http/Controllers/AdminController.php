@@ -38,8 +38,29 @@ class AdminController extends Controller
 
     public function applications()
     {
-        $applications = InternshipApplication::with(['user', 'divisi.subDirektorat.direktorat'])->latest()->get();
+        $applications = InternshipApplication::with(['user', 'divisi.subDirektorat.direktorat', 'fieldOfInterest'])->latest()->get();
         return view('admin.applications', compact('applications'));
+    }
+
+    public function approveApplication($id)
+    {
+        $application = InternshipApplication::findOrFail($id);
+        $application->status = 'accepted';
+        $application->save();
+
+        return back()->with('success', 'Pengajuan magang telah diterima.');
+    }
+
+    public function rejectApplication($id, Request $request)
+    {
+        $application = InternshipApplication::findOrFail($id);
+        $application->status = 'rejected';
+        if ($request->has('notes')) {
+            $application->notes = $request->notes;
+        }
+        $application->save();
+
+        return back()->with('success', 'Pengajuan magang telah ditolak.');
     }
 
     public function participants()

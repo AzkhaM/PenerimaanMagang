@@ -413,8 +413,8 @@
             
             <h1 class="auth-title">Daftar Program Magang</h1>
             <p class="auth-subtitle">Bergabunglah dengan program magang PT Telkom Indonesia dan kembangkan potensi Anda</p>
-        </div>
-        
+                    </div>
+
         <!-- Form Section -->
         <div class="form-section">
             @if($errors->any())
@@ -426,7 +426,7 @@
             @endif
 
             <form method="POST" action="{{ route('register') }}" id="registerForm">
-                @csrf
+                        @csrf
 
                 <!-- Personal Information -->
                 <h3 class="section-title">
@@ -438,9 +438,9 @@
                     <i class="fas fa-info-circle me-2"></i>
                     <strong>Informasi Penting:</strong> NIM, Asal Sekolah/Perguruan Tinggi, Jurusan, No HP Aktif, dan NIK (No.KTP) tidak wajib diisi saat registrasi, tetapi akan menjadi wajib ketika Anda hendak mendaftar program magang.
                 </div>
-                
-                <div class="row">
-                    <div class="col-md-6">
+
+                        <div class="row">
+                            <div class="col-md-6">
                         <div class="form-floating">
                             <input type="text" 
                                    class="form-control @error('name') is-invalid @enderror" 
@@ -453,10 +453,10 @@
                             </label>
                             @error('name')
                                 <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-                    </div>
-                    <div class="col-md-6">
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
                         <div class="form-floating">
                             <input type="email" 
                                    class="form-control @error('email') is-invalid @enderror" 
@@ -470,13 +470,13 @@
                             </label>
                             @error('email')
                                 <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                                    @enderror
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
 
-                <div class="row">
-                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-6">
                         <div class="form-floating">
                             <input type="text" 
                                    class="form-control @error('nim') is-invalid @enderror" 
@@ -489,10 +489,10 @@
                             </label>
                             @error('nim')
                                 <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-                    </div>
-                    <div class="col-md-6">
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
                         <div class="form-floating">
                             <input type="text" 
                                    class="form-control @error('university') is-invalid @enderror" 
@@ -505,13 +505,13 @@
                             </label>
                             @error('university')
                                 <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                                    @enderror
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
 
-                <div class="row">
-                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-6">
                         <div class="form-floating">
                             <input type="text" 
                                    class="form-control @error('major') is-invalid @enderror" 
@@ -524,10 +524,10 @@
                             </label>
                             @error('major')
                                 <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-                    </div>
-                    <div class="col-md-6">
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
                         <div class="form-floating">
                             <input type="text" 
                                    class="form-control @error('phone') is-invalid @enderror" 
@@ -540,13 +540,13 @@
                             </label>
                             @error('phone')
                                 <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                                    @enderror
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
 
-                <div class="row">
-                                          <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-6">
                           <div class="form-floating">
                               <input type="text" 
                                    class="form-control @error('ktp_number') is-invalid @enderror" 
@@ -561,20 +561,20 @@
                              <label for="ktp_number">
                                 <i class="fas fa-id-card me-2"></i>NIK (No.KTP) - 16 digit (Opsional)
                             </label>
-                            @error('ktp_number')
+                                    @error('ktp_number')
                                 <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                                    @enderror
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
 
                 <!-- Security -->
                 <h3 class="section-title">
                     <i class="fas fa-lock me-2"></i>Keamanan Akun
                 </h3>
-                
-                <div class="row">
-                    <div class="col-md-6">
+
+                        <div class="row">
+                            <div class="col-md-6">
                         <div class="form-floating mb-3">
                             <input type="password" 
                                    class="form-control @error('password') is-invalid @enderror" 
@@ -585,19 +585,19 @@
                             <label for="password">
                                 <i class="fas fa-key me-2"></i>Password <span class="required-field">*</span>
                             </label>
-                            @error('password')
+                                    @error('password')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                        
+
                         <!-- Password Strength Indicator -->
                         <div class="password-strength mb-3">
                             <div class="strength-bar">
                                 <div class="strength-fill" id="strengthFill"></div>
-                            </div>
+                                </div>
                             <div class="strength-text" id="strengthText">Masukkan password</div>
                         </div>
-                        
+
                     </div>
                     <div class="col-md-6">
                         <div class="form-floating">
@@ -612,19 +612,19 @@
                             </label>
                         </div>
                     </div>
-                </div>
+                        </div>
 
                 <div class="d-grid mt-4">
                     <button type="submit" class="btn btn-register">
                         <i class="fas fa-paper-plane me-2"></i>Daftar Sekarang
-                    </button>
-                </div>
-            </form>
+                            </button>
+                        </div>
+                    </form>
 
-            <div class="text-center mt-4">
-                <p class="mb-0">Sudah punya akun? 
+                    <div class="text-center mt-4">
+                        <p class="mb-0">Sudah punya akun? 
                     <a href="{{ route('login') }}" class="link-primary">Login di sini</a>
-                </p>
+                        </p>
             </div>
         </div>
     </div>
